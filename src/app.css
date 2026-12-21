@@ -1,30 +1,38 @@
 @import "tailwindcss";
 
 /*
- * Design tokens: "B2B Service" palette (slate + blue accent) and Minimalism / Swiss
- * style from ui-ux-pro-max, extended with status colors.
+ * Design tokens follow the visual language of the test-task page: ink and muted
+ * slate text, violet accent, light blue-grey background, Arial.
  * Every text/background pair below meets WCAG AA (4.5:1 or more):
- * foreground on background 17.1, muted-foreground on card 7.6, on-accent on accent 5.9,
- * accent-strong on accent-soft 6.6, success on success-soft 6.5,
- * warning on warning-soft 6.4, muted-foreground on muted 6.9.
- * Meaningful outlines use "outline" (4.8:1 on white); "border" is for decorative
- * dividers only. System fonts keep the page free of external requests.
+ * foreground on background 15.1, muted-foreground on card 5.0 and on background 4.7,
+ * muted-foreground on muted 4.6, on-accent on accent 6.1, accent-strong on card 7.6
+ * and on accent-soft 6.5, note-foreground on note 7.4, success on success-soft 6.5,
+ * warning on warning-soft 6.4.
+ * Muted text is never placed on accent-soft (4.3); violet surfaces use note-foreground.
+ * Meaningful outlines use "outline" (5.0:1 on white); "border" and "accent-border"
+ * are decorative. Arial is a system font, so the page makes no external requests.
  */
 @theme {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
 
-  --color-background: #f8fafc;
-  --color-foreground: #0f172a;
+  --color-background: #f5f7fb;
+  --color-foreground: #172035;
   --color-card: #ffffff;
-  --color-muted: #f1f5f9;
-  --color-muted-foreground: #475569;
-  --color-border: #e2e8f0;
-  --color-outline: #64748b;
+  --color-muted: #f2f5f9;
+  --color-muted-foreground: #627087;
+  --color-border: #e1e6ee;
+  --color-outline: #627087;
 
-  --color-accent: #0369a1;
+  --color-accent: #6743df;
   --color-on-accent: #ffffff;
-  --color-accent-strong: #075985;
-  --color-accent-soft: #e0f2fe;
+  --color-accent-hover: #5732ce;
+  --color-accent-strong: #5838c3;
+  --color-accent-soft: #f0ebff;
+  --color-accent-border: #d8cffa;
+
+  --color-note: #f6f3ff;
+  --color-note-border: #e8e0ff;
+  --color-note-foreground: #55477c;
 
   --color-success: #166534;
   --color-success-soft: #dcfce7;
@@ -39,11 +47,26 @@
   }
 
   body {
-    @apply font-sans text-base leading-normal;
+    @apply font-sans text-base leading-[1.6];
   }
 
+  h1,
+  h2,
+  h3 {
+    @apply leading-[1.2] tracking-[-0.025em];
+  }
+
+  h1 {
+    @apply font-[750] tracking-[-0.04em];
+  }
+
+  h2 {
+    @apply font-bold;
+  }
+
+  /* The task page uses a light violet ring (2.6:1); the accent keeps the same look at 6.1:1. */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-3 outline-offset-4 outline-accent;
   }
 
   @media (prefers-reduced-motion: reduce) {

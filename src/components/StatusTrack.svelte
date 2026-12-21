@@ -11,10 +11,11 @@
   } as const;
 </script>
 
-<section aria-labelledby="track-title" class="h-full rounded-xl border border-border bg-card p-4 sm:p-6">
-  <h2 id="track-title" class="text-lg font-semibold">Обработка заявки</h2>
+<section aria-labelledby="track-title" class="card h-full">
+  <p class="eyebrow">Обработка</p>
+  <h2 id="track-title" class="card-title">Этапы заявки</h2>
 
-  <ol class="mt-4 grid gap-3 md:grid-cols-5 md:gap-3">
+  <ol class="mt-6 grid gap-4 md:grid-cols-5 md:gap-3">
     {#each STAGES as stage, index (stage.id)}
       {const stageState = $derived(getStageState(stage.id, current))}
       <li
@@ -23,7 +24,7 @@
       >
         <span
           class={[
-            "flex size-8 items-center justify-center rounded-full border-2 text-sm font-semibold",
+            "flex size-8 items-center justify-center rounded-full border-2 text-sm font-bold",
             stageState === "done" && "border-success bg-success text-card",
             stageState === "current" && "border-accent bg-accent-soft text-accent-strong",
             stageState === "upcoming" && "border-outline bg-card text-muted-foreground",

@@ -12,10 +12,11 @@
   ]);
 </script>
 
-<section aria-labelledby="payer-title" class="rounded-xl border border-border bg-card p-4 sm:p-6">
-  <h2 id="payer-title" class="text-lg font-semibold">Плательщик</h2>
+<section aria-labelledby="payer-title" class="card">
+  <p class="eyebrow">Реквизиты</p>
+  <h2 id="payer-title" class="card-title">Плательщик</h2>
 
-  <dl class="mt-3 grid gap-3 text-sm">
+  <dl class="mt-5 grid gap-3 text-[15px]">
     {#each fields as field (field.label)}
       <div class="grid gap-x-6 sm:grid-cols-[8rem_1fr]">
         <dt class="text-muted-foreground">{field.label}</dt>

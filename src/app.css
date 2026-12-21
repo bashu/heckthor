@@ -33,12 +33,47 @@
   --color-note: #f6f3ff;
   --color-note-border: #e8e0ff;
   --color-note-foreground: #55477c;
+  --color-note-strong: #3d2b70;
 
   --color-success: #166534;
   --color-success-soft: #dcfce7;
 
   --color-warning: #92400e;
   --color-warning-soft: #fef3c7;
+}
+
+/* Shared building blocks mirroring the task page: .card, .eyebrow, .button.primary,
+   .header-submit, .scope-note and .soft-tag. */
+@utility card {
+  @apply rounded-[14px] border border-border bg-card p-[22px] sm:rounded-[18px] sm:p-[30px];
+}
+
+@utility eyebrow {
+  @apply text-[13px] font-bold tracking-[0.09em] text-accent uppercase;
+}
+
+@utility card-title {
+  @apply mt-1 text-[22px] sm:text-[24px];
+}
+
+@utility button-primary {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-transparent bg-accent px-[18px] py-[13px] text-[15px] leading-[1.4] font-semibold text-on-accent shadow-[0_3px_7px_#6743df16] transition-colors hover:bg-accent-hover;
+}
+
+@utility button-secondary {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-accent-border bg-card px-[18px] py-[13px] text-[15px] leading-[1.4] font-semibold text-accent-strong transition-colors hover:bg-note;
+}
+
+@utility scope-note {
+  @apply rounded-[11px] border border-note-border bg-note p-4 text-[15px] text-note-foreground;
+}
+
+@utility soft-tag {
+  @apply rounded-[7px] bg-muted px-2.5 py-[5px] text-[13px] whitespace-nowrap text-muted-foreground;
+}
+
+@utility page-container {
+  @apply mx-auto w-full max-w-[1370px] px-[18px] sm:px-[25px] lg:px-[44px];
 }
 
 @layer base {

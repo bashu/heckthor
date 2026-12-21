@@ -29,12 +29,7 @@
   <a
     href={invoiceHref}
     download={invoice.filename}
-    class={[
-      "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-center font-medium transition-colors sm:w-auto",
-      primary
-        ? "bg-accent text-on-accent hover:bg-accent-strong"
-        : "border border-outline bg-card text-accent-strong hover:bg-accent-soft",
-    ]}
+    class={["w-full text-center", primary ? "button-primary" : "button-secondary"]}
   >
     <Icon name="download" />
     Скачать счёт {invoice.number} (PDF)
@@ -55,36 +50,36 @@
 
 <section
   aria-labelledby="action-title"
-  class={[
-    "rounded-xl border p-4 sm:p-6",
-    actionRequired ? "border-warning-soft bg-warning-soft" : "border-border bg-card",
-  ]}
+  class="card h-full border-t-[3px] border-t-accent shadow-[0_10px_30px_#20274905] sm:p-[26px]"
 >
+  <p class="eyebrow">Действие</p>
   {#if actionRequired}
-    <h2 id="action-title" class="flex items-center gap-2 text-lg font-semibold text-warning">
-      <Icon name="alert" />
-      Нужно оплатить счёт
-    </h2>
-    <p class="mt-2">Скачайте счёт и оплатите его по реквизитам в документе. После поступления оплаты начнём комплектацию и отгрузку.</p>
-    <div class="mt-4">{@render downloadLink(true)}</div>
-    <div class="mt-3">{@render invoiceScope()}</div>
+    <h2 id="action-title" class="card-title">Нужно оплатить счёт</h2>
+    <p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-3 py-1 text-sm font-semibold text-warning">
+      <Icon name="alert" class="size-4" />
+      Требуется ваше действие
+    </p>
+    <p class="mt-4 text-[15px] text-foreground">Скачайте счёт и оплатите его по реквизитам в документе. После поступления оплаты начнём комплектацию и отгрузку.</p>
+    <div class="mt-5">{@render downloadLink(true)}</div>
+    <div class="mt-4">{@render invoiceScope()}</div>
   {:else}
-    <h2 id="action-title" class="flex items-center gap-2 text-lg font-semibold">
-      <Icon name="check" class="size-5 text-success" />
-      Сейчас от вас ничего не требуется
-    </h2>
+    <h2 id="action-title" class="card-title">Сейчас от вас ничего не требуется</h2>
+    <p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-success-soft px-3 py-1 text-sm font-semibold text-success">
+      <Icon name="check" class="size-4" />
+      Действий не нужно
+    </p>
     {#if !invoiceIssued}
-      <p class="mt-2 text-muted-foreground">
+      <p class="mt-4 text-[15px] text-muted-foreground">
         Счёт появится здесь, когда будет готово предложение. Мы сообщим об этом по электронной почте.
       </p>
     {:else}
-      <p class="mt-2 text-muted-foreground">
+      <p class="mt-4 text-[15px] text-muted-foreground">
         {scenario.payment === "verifying"
           ? "Проверяем поступление оплаты — обычно это не требует ваших действий."
           : "Оплата получена. Счёт остаётся доступен для скачивания."}
       </p>
-      <div class="mt-4">{@render downloadLink(false)}</div>
-      <div class="mt-3">{@render invoiceScope()}</div>
+      <div class="mt-5">{@render downloadLink(false)}</div>
+      <div class="mt-4">{@render invoiceScope()}</div>
     {/if}
   {/if}
 </section>

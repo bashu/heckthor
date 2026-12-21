@@ -4,22 +4,22 @@
   let { current, onselect }: { current: Scenario; onselect: (scenario: Scenario) => void } = $props();
 </script>
 
-<section aria-labelledby="demo-title" class="border-b-2 border-dashed border-outline bg-muted">
-  <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+<section aria-labelledby="demo-title" class="border-b-2 border-dashed border-accent-border bg-note">
+  <div class="page-container py-3">
     <fieldset>
       <legend id="demo-title" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-        <span class="rounded bg-foreground px-2 py-0.5 text-xs font-semibold tracking-wide text-card uppercase">Демо</span>
-        <span class="text-muted-foreground">Состояние заявки для демонстрации — покупатель этот переключатель не видит.</span>
+        <span class="eyebrow">Демо</span>
+        <span class="text-note-foreground">Состояние заявки для демонстрации — покупатель этот переключатель не видит.</span>
       </legend>
       <div class="mt-2 flex flex-wrap gap-2">
         {#each SCENARIOS as scenario (scenario.id)}
           <label
             class={[
-              "inline-flex min-h-11 cursor-pointer items-center rounded-lg border px-3 text-sm font-medium transition-colors",
-              "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent",
+              "inline-flex min-h-11 cursor-pointer items-center rounded-[10px] border px-3.5 text-sm font-semibold transition-colors",
+              "has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-accent",
               scenario.id === current.id
-                ? "border-foreground bg-foreground text-card"
-                : "border-outline bg-card text-foreground hover:bg-accent-soft",
+                ? "border-accent bg-accent text-on-accent"
+                : "border-accent-border bg-card text-accent-strong hover:bg-accent-soft",
             ]}
           >
             <input

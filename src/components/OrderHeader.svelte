@@ -34,24 +34,25 @@
   });
 </script>
 
-<header class="rounded-xl border border-border bg-card p-4 sm:p-6">
-  <p class="flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
-    <Icon name="info" class="mt-0.5 size-4" />
-    <span>Учебные данные: заявка, реквизиты и счёт вымышленные и не предназначены для реальных платежей.</span>
-  </p>
+<header class="card">
+  <p class="eyebrow">Ваша заявка</p>
+  <h1 class="mt-3 text-[clamp(32px,4vw,44px)]">Заявка № {order.number}</h1>
 
-  <h1 class="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">Заявка № {order.number}</h1>
-
-  <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-    <div>
-      <dt class="text-xs text-muted-foreground">Обработка</dt>
-      <dd class="mt-1 font-medium">{stageLabel}</dd>
+  <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+    <div class="border-l-2 border-note-border pl-[13px]">
+      <dt class="text-[13px] text-muted-foreground">Обработка</dt>
+      <dd class="mt-1 text-[18px] font-bold tracking-[-0.02em]">{stageLabel}</dd>
     </div>
-    <div>
-      <dt class="text-xs text-muted-foreground">Оплата</dt>
+    <div class="border-l-2 border-note-border pl-[13px]">
+      <dt class="text-[13px] text-muted-foreground">Оплата</dt>
       <dd class="mt-1"><PaymentBadge payment={scenario.payment} /></dd>
     </div>
   </dl>
 
-  <p class="mt-4 max-w-3xl text-pretty" role="status">{summary}</p>
+  <p class="mt-6 max-w-3xl text-[17px] leading-[1.55] text-pretty text-muted-foreground" role="status">{summary}</p>
+
+  <p class="scope-note mt-6 flex items-start gap-3">
+    <Icon name="info" class="mt-[3px] size-5 text-accent" />
+    <span><strong class="text-note-strong">Учебные данные.</strong> Заявка, реквизиты и счёт вымышленные и не предназначены для реальных платежей.</span>
+  </p>
 </header>

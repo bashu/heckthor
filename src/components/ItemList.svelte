@@ -42,9 +42,12 @@
   </span>
 {/snippet}
 
-<section aria-labelledby="items-title" class="rounded-xl border border-border bg-card">
-  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4 sm:px-6">
-    <h2 id="items-title" class="text-lg font-semibold">Позиции заявки</h2>
+<section aria-labelledby="items-title" class="card overflow-hidden p-0 sm:p-0">
+  <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 px-[22px] pt-[22px] pb-4 sm:px-[30px] sm:pt-[30px] sm:pb-5">
+    <div>
+      <p class="eyebrow">Товары</p>
+      <h2 id="items-title" class="card-title">Позиции заявки</h2>
+    </div>
     <p class="text-sm text-muted-foreground">
       {#if showMatches}
         Подобрано {matchedCount} из {items.length}
@@ -58,7 +61,7 @@
   <ul class="divide-y divide-border border-t border-border md:hidden">
     {#each items as item (item.id)}
       {const offer = $derived(selectOffer(item))}
-      <li class="p-4">
+      <li class="px-[22px] py-5">
         <p class="text-xs font-medium text-muted-foreground">Позиция {item.id}</p>
         <div class="mt-1">{@render names(item, offer)}</div>
         <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -91,31 +94,31 @@
   <!-- Tablet and desktop: a table with aligned numeric columns. -->
   <table class="hidden w-full border-t border-border text-sm md:table">
     <caption class="sr-only">Позиции заявки: запрос, предложенный товар, количество, цены и срок отгрузки</caption>
-    <thead class="bg-muted text-left text-xs text-muted-foreground">
+    <thead class="bg-background text-left text-sm text-muted-foreground">
       <tr>
-        <th scope="col" class="w-12 px-4 py-2 font-medium">№</th>
-        <th scope="col" class="px-4 py-2 font-medium">Запрос и предложенный товар</th>
-        <th scope="col" class="w-24 px-4 py-2 text-right font-medium whitespace-nowrap">Кол-во</th>
-        <th scope="col" class="w-28 px-4 py-2 text-right font-medium whitespace-nowrap">Цена</th>
-        <th scope="col" class="w-32 px-4 py-2 text-right font-medium whitespace-nowrap">Сумма</th>
-        <th scope="col" class="w-44 px-4 py-2 font-medium">Отгрузка</th>
+        <th scope="col" class="w-16 py-3 pr-2.5 pl-[30px] font-semibold">№</th>
+        <th scope="col" class="px-2.5 py-3 font-semibold">Запрос и предложенный товар</th>
+        <th scope="col" class="w-24 px-2.5 py-3 text-right font-semibold whitespace-nowrap">Кол-во</th>
+        <th scope="col" class="w-28 px-2.5 py-3 text-right font-semibold whitespace-nowrap">Цена</th>
+        <th scope="col" class="w-32 px-2.5 py-3 text-right font-semibold whitespace-nowrap">Сумма</th>
+        <th scope="col" class="w-48 py-3 pr-[30px] pl-2.5 font-semibold">Отгрузка</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-border">
       {#each items as item (item.id)}
         {const offer = $derived(selectOffer(item))}
         <tr class="align-top">
-          <td class="px-4 py-3 text-muted-foreground tabular-nums">{item.id}</td>
-          <td class="px-4 py-3">{@render names(item, offer)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap tabular-nums">{item.quantity} {item.unit}</td>
+          <td class="py-4 pr-2.5 pl-[30px] text-muted-foreground tabular-nums">{item.id}</td>
+          <td class="px-2.5 py-4">{@render names(item, offer)}</td>
+          <td class="px-2.5 py-4 text-right whitespace-nowrap tabular-nums">{item.quantity} {item.unit}</td>
           {#if offer}
-            <td class="px-4 py-3 text-right whitespace-nowrap tabular-nums">{formatRubles(offer.unitPriceKopecks)}</td>
-            <td class="px-4 py-3 text-right font-semibold whitespace-nowrap tabular-nums">
+            <td class="px-2.5 py-4 text-right whitespace-nowrap tabular-nums">{formatRubles(offer.unitPriceKopecks)}</td>
+            <td class="px-2.5 py-4 text-right font-semibold whitespace-nowrap tabular-nums">
               {formatRubles(offer.lineTotalKopecks)}
             </td>
-            <td class="px-4 py-3">{offer.shippingEta ?? "Срок уточняется"}</td>
+            <td class="py-4 pr-[30px] pl-2.5">{offer.shippingEta ?? "Срок уточняется"}</td>
           {:else}
-            <td class="px-4 py-3" colspan="3">{@render pending()}</td>
+            <td class="py-4 pr-[30px] pl-2.5" colspan="3">{@render pending()}</td>
           {/if}
         </tr>
       {/each}

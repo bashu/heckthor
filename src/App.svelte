@@ -4,6 +4,8 @@
   import ItemList from "./components/ItemList.svelte";
   import OrderHeader from "./components/OrderHeader.svelte";
   import PayerCard from "./components/PayerCard.svelte";
+  import SiteFooter from "./components/SiteFooter.svelte";
+  import SiteHeader from "./components/SiteHeader.svelte";
   import StatusTrack from "./components/StatusTrack.svelte";
   import TotalPanel from "./components/TotalPanel.svelte";
   import { order, selectMatchedItems, sumMatchedKopecks } from "./lib/order";
@@ -26,10 +28,12 @@
 
 <DemoSwitcher current={scenario} onselect={selectScenario} />
 
-<main class="mx-auto grid max-w-6xl gap-4 px-4 py-6 sm:gap-6 sm:px-6">
+<SiteHeader />
+
+<main class="page-container grid gap-5 pt-2 pb-10 sm:gap-[25px] sm:pt-4 sm:pb-[68px]">
   <OrderHeader {order} {scenario} matchedCount={scenario.showMatches ? matchedCount : 0} />
 
-  <div class="grid gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
+  <div class="grid gap-5 sm:gap-[25px] lg:grid-cols-[minmax(0,1fr)_390px]">
     <div class="lg:col-start-2 lg:row-start-1">
       <ActionPanel
         {scenario}
@@ -46,7 +50,7 @@
 
   <ItemList items={order.items} showMatches={scenario.showMatches} {matchedCount} />
 
-  <div class="grid gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
+  <div class="grid gap-5 sm:gap-[25px] lg:grid-cols-[minmax(0,1fr)_390px]">
     <div class="lg:col-start-2 lg:row-start-1">
       <TotalPanel items={order.items} showMatches={scenario.showMatches} {totalKopecks} />
     </div>
@@ -55,3 +59,5 @@
     </div>
   </div>
 </main>
+
+<SiteFooter />

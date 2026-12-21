@@ -13,8 +13,9 @@
   const isPreliminary = $derived(pendingItems.length > 0);
 </script>
 
-<section aria-labelledby="total-title" class="rounded-xl border border-border bg-card p-4 sm:p-6">
-  <h2 id="total-title" class="text-lg font-semibold">Итого</h2>
+<section aria-labelledby="total-title" class="card">
+  <p class="eyebrow">Итог</p>
+  <h2 id="total-title" class="card-title">Сумма заказа</h2>
 
   {#if !showMatches}
     <p class="mt-2 text-muted-foreground">Сумма появится после подбора товаров.</p>
@@ -23,7 +24,7 @@
       <span class="text-sm text-muted-foreground">
         {isPreliminary ? "Предварительно, по подобранным позициям" : "По всем позициям"}
       </span>
-      <span class="text-2xl font-semibold tabular-nums">{formatRubles(totalKopecks)}</span>
+      <span class="text-[28px] font-bold tracking-[-0.04em] tabular-nums">{formatRubles(totalKopecks)}</span>
     </div>
 
     <p class="mt-4 text-sm font-medium">Подобрано {matchedCount} из {items.length}</p>
@@ -34,17 +35,17 @@
     </div>
 
     {#if isPreliminary}
-      <div class="mt-4 rounded-lg bg-muted p-3 text-sm">
-        <p class="font-medium">Итог может измениться</p>
-        <p class="mt-1 text-muted-foreground">
+      <div class="scope-note mt-5 text-sm">
+        <p class="font-bold text-note-strong">Итог может измениться</p>
+        <p class="mt-1">
           В сумму не входят позиции, для которых ещё подбираем товар:
         </p>
-        <ul class="mt-1 list-disc pl-5 text-muted-foreground">
+        <ul class="mt-1 list-disc pl-5 marker:text-accent">
           {#each pendingItems as item (item.id)}
             <li class="break-words">{item.clientName} — {item.quantity} {item.unit}</li>
           {/each}
         </ul>
-        <p class="mt-1 text-muted-foreground">
+        <p class="mt-1">
           Их стоимость сообщим отдельно, после этого сумма заказа может увеличиться.
         </p>
       </div>

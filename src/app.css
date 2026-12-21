@@ -1,1 +1,57 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens: "B2B Service" palette (slate + blue accent) and Minimalism / Swiss
+ * style from ui-ux-pro-max, extended with status colors.
+ * Every text/background pair below meets WCAG AA (4.5:1 or more):
+ * foreground on background 17.1, muted-foreground on card 7.6, on-accent on accent 5.9,
+ * accent-strong on accent-soft 6.6, success on success-soft 6.5,
+ * warning on warning-soft 6.4, muted-foreground on muted 6.9.
+ * Meaningful outlines use "outline" (4.8:1 on white); "border" is for decorative
+ * dividers only. System fonts keep the page free of external requests.
+ */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #475569;
+  --color-border: #e2e8f0;
+  --color-outline: #64748b;
+
+  --color-accent: #0369a1;
+  --color-on-accent: #ffffff;
+  --color-accent-strong: #075985;
+  --color-accent-soft: #e0f2fe;
+
+  --color-success: #166534;
+  --color-success-soft: #dcfce7;
+
+  --color-warning: #92400e;
+  --color-warning-soft: #fef3c7;
+}
+
+@layer base {
+  html {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  body {
+    @apply font-sans text-base leading-normal;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
